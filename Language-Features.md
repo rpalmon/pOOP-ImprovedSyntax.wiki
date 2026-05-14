@@ -10,7 +10,7 @@ const BOOL   = "Boolean";
 const STRING = "String";
 const VOID   = "Void";
 ```
-
+___
 ### The only operators are +, -, *, /, &&, <, ==. No OR (||) operator. 
 `lines 325-354`
 ```js
@@ -46,7 +46,7 @@ const VOID   = "Void";
     }
   }
 ```
-
+___
 ### Return-path check is syntactic only. Non-Void methods must end with a return statement and **must ** return a value of the correct type.
 `lines 185-193`
 ```js
@@ -60,7 +60,7 @@ const VOID   = "Void";
         }
       }
 ```
-
+___
 ### Override checking - The checkOverrides method shows the three checks: return type match, param count match, and per-param type match.
 `lines 459-489`
 ```js
