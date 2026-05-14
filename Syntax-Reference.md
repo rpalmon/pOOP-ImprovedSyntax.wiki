@@ -1,63 +1,73 @@
 # Summary
 
-Concrete Syntax:
- 
-var is a variable
-classname is the name of a class
-methodname is the name of a method
-str is a string
-i is an integer
- 
-type ::= `Int` | `Boolean` | `Void` | Built-in types
-     	classname class type; includes Object and String
- 
-comma_exp ::= [exp (`,` exp)*]
- 
+### Concrete Syntax
+
+**Metavariables**
+
+| Name | Meaning |
+|------|---------|
+| `var` | a variable name |
+| `classname` | the name of a class |
+| `methodname` | the name of a method |
+| `str` | a string literal |
+| `i` | an integer literal |
+
+```
+type ::= Int | Boolean | Void         (built-in types)
+       | classname                     (class type, e.g. String, Object)
+
+comma_exp ::= [ exp (`,` exp)* ]
+
 primary_exp ::=
-  var | str | i | Variables, strings, and integers are 	
-              	expressions
-  `(` exp `)` | Parenthesized expressions
-  `this` | Refers to my instance
-  `true` | `false` | Booleans
-  `println` `(` exp `)` | Prints something to the terminal
-  `new` classname `(` comma_exp `)` Creates a new object
- 
+    var                                (variable)
+  | str                                (string literal)
+  | i                                  (integer literal)
+  | `(` exp `)`                        (parenthesized expression)
+  | `this`                             (current instance)
+  | `true` | `false`                   (boolean literals)
+  | `println` `(` exp `)`              (print to terminal)
+  | `new` classname `(` comma_exp `)`  (object instantiation)
+
 call_exp ::= primary_exp (`.` methodname `(` comma_exp `)`)*
- 
+
 mult_exp ::= call_exp ((`*` | `/`) call_exp)*
- 
-add_exp ::= mult_exp ((`+` | `-`) mult_exp)*
- 
+
+add_exp  ::= mult_exp ((`+` | `-`) mult_exp)*
+
 exp ::= add_exp
- 
+
 vardec ::= type var
- 
-stmt ::= exp `;` | Expression statements
-     	vardec `;` | Variable declaration
-     	var `=` exp `;` | Assignment
-     	`while` `(` exp `)` stmt | while loops
-     	`break` `;` | break
-     	`return` [exp] `;` | return, possibly void
-     	if with optional else
-     	`if` `(` exp `)` stmt [`else` stmt] |
-     	`{` stmt* `}` Block
- 
-comma_vardec ::= [vardec (`,` vardec)*]
- 
-methoddef ::= `method` methodname `(` comma_vardec `)` type
-          	`{` stmt* `}`
- 
+
+stmt ::=
+    exp `;`                              (expression statement)
+  | vardec `;`                           (variable declaration)
+  | var `=` exp `;`                      (assignment)
+  | `while` `(` exp `)` stmt            (while loop)
+  | `break` `;`                          (break)
+  | `return` [ exp ] `;`                (return, possibly void)
+  | `if` `(` exp `)` stmt               (if)
+  | `if` `(` exp `)` stmt `else` stmt   (if/else)
+  | `{` stmt* `}`                        (block)
+
+comma_vardec ::= [ vardec (`,` vardec)* ]
+
+methoddef ::= `method` methodname `(` comma_vardec `)` type `{`
+                stmt*
+              `}`
+
 constructor ::= `init` `(` comma_vardec `)` `{`
-            	[`super` `(` comma_exp `)` `;` ]
-            	stmt*
-            	`}`
-classdef ::= `class` classname [`extends` classname] `{`
-         	(vardec `;`)*
-         	constructor
-         	methoddef*
-         	`}`
- 
-program ::= classdef* stmt+  stmt+ is the entry point
+                  [ `super` `(` comma_exp `)` `;` ]
+                  stmt*
+                `}`
+
+classdef ::= `class` classname [ `extends` classname ] `{`
+               (vardec `;`)*
+               constructor
+               methoddef*
+             `}`
+
+program ::= classdef* stmt+            (stmt+ is the entry point)
+```
 
 
 # Syntax Reference
