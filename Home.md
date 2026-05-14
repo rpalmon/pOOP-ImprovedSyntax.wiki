@@ -4,8 +4,9 @@ pOOP is a Java-like language that compiles to JavaScript. Built to better unders
 ### Quick start
 ```
 npm install
-npm run start # runs examples/test.poop.txt
-npm test      # runs all tests
+npm run start           # runs examples/test.poop.txt
+npm test                # runs all tests
+npm run run-example     # executes the code of examples/test.poop.txt
 ```
 ### What it supports
 * Types: `Int`, `Boolean`, `String`, `Void`, class types
