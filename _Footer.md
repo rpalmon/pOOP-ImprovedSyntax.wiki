@@ -1,4 +1,2 @@
 # Pages
-[[Home]]
-
-[[Language-Feautures]]
+[[Home]] [[Language-Features]]
