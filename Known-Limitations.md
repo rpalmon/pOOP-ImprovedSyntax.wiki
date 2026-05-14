@@ -34,7 +34,7 @@ Only a small set of operators are available.
 
 **Workaround for `\|\|`:** Use nested `if`/`else` instead:
 
-```
+```js
 // No: if (a || b)
 if (a) {
   // ...
@@ -56,7 +56,7 @@ if (a) {
 - No `switch`/`case`
 - Non-void methods must end with a `return` as the **literal last statement** in the method body. Returning through `if`/`else` branches alone is not accepted by the type checker, even if all branches return:
 
-```
+```js
 // This fails the type checker even though both branches return
 method getValue() Int {
   if (condition) { return 1; } else { return 2; }
