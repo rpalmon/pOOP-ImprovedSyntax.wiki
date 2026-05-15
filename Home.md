@@ -1,6 +1,10 @@
 # pOOP Improved Syntax
 pOOP is a Java-like language that compiles to JavaScript. Built to better understand how object oriented programing languages work under the hood. Features like intuitive non-S-expression syntax and a full static type checker
 
+# Why this language, and why this language design?
+We chose this in part because it was one of the easier languages from the list. The design seemed familiar and manageable. Also because we wanted to better understand how object oriented languages actually worked under the hood. We believe this language can compile and typecheck small programs that use classes, inheritance, fields, methods, constructor, arithmetic, booleans, strings, loops, conditionals and printing. It is not meant for exceptionally large programs. 	
+___
+
 ### Quick start
 ```
 npm install
