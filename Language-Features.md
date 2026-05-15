@@ -96,9 +96,42 @@ ___
     }
   }
 ```
-
-
-
+___
 
 
 # Edge Cases
+
+### Println as an expression that returns undefined at runtime in [parser.js](https://github.com/rpalmon/pOOP-ImprovedSyntax/blob/main/src/parser.js) `lines 98-103` and [codegen.js](https://github.com/rpalmon/pOOP-ImprovedSyntax/blob/main/src/codegen.js) `lines 189-190` compiles to return println(0). It compiles to return console.log(0); which silently returns undefined in JavaScript. If the method has a non-Void return type, the typechecker won’t catch it, the runtime value is wrong.
+
+#### [parser.js](https://github.com/rpalmon/pOOP-ImprovedSyntax/blob/main/src/parser.js) `lines 98-103`
+
+```js
+      case TokenType.PRINTLN: {
+        this.assertTokenHereIs(startPosition + 1, TokenType.LPAREN);
+        const expResult = this.parseExp(startPosition + 2);
+        this.assertTokenHereIs(expResult.nextPos, TokenType.RPAREN);
+        return new ParseResult(new PrintlnExpr(expResult.result), expResult.nextPos + 1);
+      }
+```
+
+#### [codegen.js](https://github.com/rpalmon/pOOP-ImprovedSyntax/blob/main/src/codegen.js) `lines 189-190`
+
+```js
+       case "IdentifierExpr":
+       return expr.name;
+```
+
+### X = super parses without error inside [parser.test.js](https://github.com/rpalmon/pOOP-ImprovedSyntax/blob/main/tests/parser.test.js) `lines 126-132`. A bare super with no method call and no args parses as a valid SuperExpr and can be assigned to a variable. The typechecker almost certainly doesn’t handle this path meaningfully.
+
+#### [parser.test.js](https://github.com/rpalmon/pOOP-ImprovedSyntax/blob/main/tests/parser.test.js) `lines 126-132`
+
+```js
+ // test("parses this expression", () => { ... });
+  test("parses super expression", () => {
+    const tokens = new Lexer("x = super;").tokenize();
+    const classDef = new Parser(tokens).parseStmt(0).result;
+
+    assert.ok(classDef instanceof AssignStmt);
+    assert.ok(classDef.expr instanceof SuperExpr);
+  });
+```
